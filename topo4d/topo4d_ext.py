@@ -4,7 +4,7 @@ from pystac.utils import StringEnum, get_required, map_opt
 from typing import Literal, TypeVar, cast, Any, Generic, Dict, List, Optional
 
 
-TOPO4D_SCHEMA_URI = "https://tum-rsa.github.io/topo4d/v0.2.0/schema.json"
+TOPO4D_SCHEMA_URI = "https://tum-rsa.github.io/topo4d/v0.3.0/schema.json"
 PREFIX: str = "topo4d:"
 DATATYPE_PROP = PREFIX + "data_type"  # required
 TS_PROP = PREFIX + "timezone" # String
@@ -353,7 +353,7 @@ class Topo4DExtension(
     
     @trafometa.setter
     def trafometa(self, v: TrafoMeta | dict | None):
-        self._set_property(TRAFO_META_PROP, v.to_dict(), pop_if_none=True)
+        self._set_property(TRAFO_META_PROP, v.to_dict() if isinstance(v, TrafoMeta) else v, pop_if_none=True)
 
     @property
     def productmeta(self) -> ProductMeta | dict | None:
@@ -361,7 +361,7 @@ class Topo4DExtension(
     
     @productmeta.setter
     def productmeta(self, v: ProductMeta | dict | None):
-        self._set_property(PRODUCT_META_PROP, v.to_dict(), pop_if_none=True)
+        self._set_property(PRODUCT_META_PROP, v.to_dict() if isinstance(v, ProductMeta) else v, pop_if_none=True)
 
     @classmethod
     def get_schema_uri(cls) -> str:

@@ -44,3 +44,6 @@ temp/
 
 # setup
 setup.py
+
+# usage notebooks
+notebook
